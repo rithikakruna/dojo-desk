@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Server-only libraries that load their own files at runtime.
   serverExternalPackages: ["@electric-sql/pglite", "pdfkit", "exceljs", "pg"],
   poweredByHeader: false,
+  // Read from disk at runtime (migrations on first request, PDF fonts), so the hosted build must include them.
+  outputFileTracingIncludes: { "/**": ["./db/migrations/**", "./assets/fonts/**"] },
   async headers() {
     return [
       {

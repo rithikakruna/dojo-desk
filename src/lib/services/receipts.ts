@@ -3,7 +3,7 @@ import { getDb } from "../db";
 import { AppError } from "../errors";
 import { fmtDate } from "../format";
 import { mixed, newDoc, rs, toBuffer } from "../pdf";
-import { readFile, saveBytes } from "../storage";
+import { fileStorage, readFile, saveBytes } from "../storage";
 
 export type Snapshot = {
   academy: { display_name: string; address: string | null; contact: string | null };
@@ -88,6 +88,8 @@ export async function receiptPdfForMaster(receiptId: string): Promise<{ pdf: Buf
     [receiptId],
   )).rows[0];
   if (!r) throw new AppError("NOT_FOUND", "Receipt not found.");
+  // No lasting disk (online): the saved snapshot redraws the same receipt each time.
+  if (!fileStorage && !r.pdf_path) return { pdf: await renderReceipt({ number: r.number, snapshot: r.snapshot, reversed: r.reversed }), number: r.number };
   if (!r.pdf_path) {
     const pdf = await renderReceipt({ number: r.number, snapshot: r.snapshot, reversed: false });
     const rel = await saveBytes("receipts", pdf, "pdf");

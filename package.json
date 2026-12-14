@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "setup": "tsx scripts/setup.ts",
+    "setup:online": "tsx --env-file=.env.online scripts/setup.ts",
     "test": "vitest run",
     "backup": "tsx scripts/backup.ts",
     "typecheck": "tsc --noEmit"

@@ -32,6 +32,14 @@ This puts a new email and password on the one existing administrator (it never a
 
 For an unattended install you may pass the first password in `DD_MASTER_PASSWORD` instead of typing it; the app then makes you change it at first sign-in.
 
+## Online version (Vercel)
+
+1. Import this GitHub repository in Vercel, then in the project open **Storage** and add a free **Neon** Postgres database. Vercel sets `DATABASE_URL` for you.
+2. In **Settings → Environment Variables** add `AUTH_SECRET` (a random value of 32+ characters, different from your local one) and `APP_URL` (the site address, e.g. `https://dojo-desk.vercel.app`). Redeploy.
+3. Create the online admin from this computer: put the database address in a file named `.env.online` (one line: `DATABASE_URL=...`, from the Neon/Vercel Storage page; never commit it), then run `npm run setup:online -- --name "Academy Admin" --academy "Your academy"`. It asks for the email and password.
+
+The tables are created on the first visit. File uploads (logo, photos, certificates) are not available online yet: Vercel keeps no files between requests. Receipts are drawn from their saved details each time.
+
 ## Commands
 
 | Command | What it does |

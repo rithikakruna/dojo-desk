@@ -7,6 +7,8 @@ import { AppError } from "./errors";
 import { hmac, safeEqual } from "./crypto";
 
 const ROOT = () => process.env.STORAGE_DIR || path.join(process.cwd(), ".data", "storage");
+// shortcut: Vercel has no lasting disk, so uploads are refused there; add blob storage (e.g. Vercel Blob) to allow them online.
+export const fileStorage = !process.env.VERCEL;
 export type Bucket = "photos" | "certificates" | "receipts" | "logo";
 
 const TYPES: Record<string, { ext: string; magic: (b: Buffer) => boolean }> = {
@@ -27,6 +29,7 @@ export async function saveUpload(bucket: Bucket, file: File | null, allowed: str
 }
 
 export async function saveBytes(bucket: Bucket, buf: Buffer, ext: string): Promise<string> {
+  if (!fileStorage) throw new AppError("NO_FILE_STORAGE", "File uploads are not available in the online version yet. Use the app on the academy computer to upload files.");
   const rel = `${bucket}/${crypto.randomUUID()}.${ext}`;
   await fs.mkdir(path.join(/*turbopackIgnore: true*/ ROOT(), bucket), { recursive: true });
   await fs.writeFile(path.join(/*turbopackIgnore: true*/ ROOT(), rel), buf, { flag: "wx" });
