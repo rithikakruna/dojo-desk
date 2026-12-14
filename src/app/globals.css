@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* DOJO DESK identity: premium dark navy. Deep navy page, darker sidebar, slightly lighter navy cards,
+   white text, soft grey secondary text, one blue accent ("gold" token names are kept from the first design).
+   Every text pair checked for WCAG 2.1 AA (>= 4.5:1); the lowest is faint text on raised rows at 5.6:1. */
+:root {
+  --bg: #0b1424;
+  --sidebar: #09111f;
+  --surface: #111d33;
+  --surface-2: #16243f;
+  --elevated: #1a2a49;
+  --border: #213252;
+  --border-strong: #2d4168;
+  --text: #f1f5fb;
+  --muted: #a9b6cb;
+  --faint: #8d9cb4;
+  --gold: #60a5fa;
+  --gold-strong: #93c5fd;
+  --gold-soft: #15294a;
+  --on-gold: #0b1424;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.22);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sidebar: var(--sidebar);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-gold-soft: var(--gold-soft);
+  --color-on-gold: var(--on-gold);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Noto Sans Tamil", "Nirmala UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+body {
+  font-feature-settings: "cv11", "ss01";
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: #1e4a8a;
+  color: var(--text);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Belt rule: a thin gold line with a knot gap, used under page titles. */
+.belt-rule {
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold) 0 28px, transparent 28px 34px, var(--gold) 34px 46px, transparent 46px), var(--border);
+  background-size: 100% 2px, 100% 1px;
+  background-position: 0 0, 0 1px;
+  background-repeat: no-repeat;
+}
+
+/* Notion-style tables that turn into cards on phones (no horizontal scrolling). */
+.dd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.dd-table th {
+  text-align: left;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--faint);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.dd-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.dd-table tbody tr:hover {
+  background: var(--surface-2);
+}
+.dd-table .r {
+  text-align: right;
+}
+@media (max-width: 767px) {
+  .dd-table thead {
+    display: none;
+  }
+  .dd-table,
+  .dd-table tbody,
+  .dd-table tr,
+  .dd-table td {
+    display: block;
+    width: 100%;
+  }
+  .dd-table tr {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.5rem 0.25rem;
+    margin-bottom: 0.6rem;
+    background: var(--surface);
+  }
+  .dd-table td {
+    border: 0;
+    padding: 0.3rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: right;
+  }
+  .dd-table td::before {
+    content: attr(data-label);
+    color: var(--faint);
+    font-size: 0.75rem;
+    text-align: left;
+  }
+  .dd-table td[data-label=""]::before {
+    content: none;
+  }
+  .dd-table .r {
+    text-align: right;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2), var(--elevated), var(--surface-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+}
+.shadow-card {
+  box-shadow: var(--shadow);
+}
+
+/* Printing an invoice or receipt: hide the app chrome, print the document only. */
+@media print {
+  /* paper: dark text on white */
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f3f5f8; --elevated: #fff; --border: #d5dbe4; --border-strong: #c2cad6; --text: #0f1b2d; --muted: #3c4a5e; --faint: #56637a; --gold: #1d4ed8; --gold-strong: #1e40af; --gold-soft: #e8efff; color-scheme: light; }
+  html, body { background: #fff; }
+  .no-print { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+}
+
+/* Letter-spacing and capitals break Tamil glyph clusters */
+[lang="ta"] .uppercase { text-transform: none; letter-spacing: 0; }
