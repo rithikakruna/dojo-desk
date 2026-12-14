@@ -1,6 +1,6 @@
 # DOJO DESK
 
-Karate academy management for one academy administrator: students, batches, attendance, monthly fees, invoices, receipts, reminders and reports. Dark navy theme, works on desktop and phone.
+Karate academy management for one academy administrator: students, attendance, monthly fees, invoices, receipts, reminders and reports. Dark navy theme, works on desktop and phone.
 
 Only the administrator can sign in. There is no student, parent or staff login.
 
@@ -14,7 +14,7 @@ npm run dev
 
 `npm run setup` creates `.env.local` with a fresh secret, the local database in `.data/`, and the administrator account. It asks for a password twice (hidden while you type, at least 12 characters).
 
-Sign in at http://localhost:3000/login with the admin email and password. There is no authenticator code. Then add belts (Belts & Grading → starter set) and at least one batch before adding students.
+Sign in at http://localhost:3000/login with the admin email and password. There is no authenticator code. Then add belts (Belts & Grading → starter set) before adding students.
 
 ### Forgot password
 
